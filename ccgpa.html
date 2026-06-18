@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student CGPA Calculator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:linear-gradient(-45deg,#667eea,#764ba2,#6a11cb,#2575fc);
+    background-size:400% 400%;
+    animation:gradientBG 12s ease infinite;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    width:100%;
+    max-width:1000px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:35px;
+    color:white;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+    font-size:2.5rem;
+}
+
+.student-info{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+input,select{
+    width:100%;
+    padding:14px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.2);
+    color:white;
+    font-size:15px;
+}
+
+input::placeholder{
+    color:#eee;
+}
+
+select option{
+    color:black;
+}
+
+.subject-card{
+    background:rgba(255,255,255,0.12);
+    padding:15px;
+    border-radius:15px;
+    margin-bottom:15px;
+    transition:0.3s;
+}
+
+.subject-card:hover{
+    transform:translateY(-3px);
+}
+
+.subject-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:10px;
+}
+
+.buttons{
+    text-align:center;
+    margin-top:20px;
+}
+
+button{
+    padding:14px 20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    margin:5px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.add-btn{
+    background:#00e676;
+}
+
+.calc-btn{
+    background:#2196f3;
+    color:white;
+}
+
+.reset-btn{
+    background:#ff5252;
+    color:white;
+}
+
+.result{
+    margin-top:25px;
+    background:rgba(255,255,255,0.15);
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    display:none;
+}
+
+.cgpa{
+    font-size:3rem;
+    font-weight:bold;
+    color:#00ffcc;
+    margin-top:10px;
+}
+
+.percent{
+    font-size:1.4rem;
+    color:#ffe082;
+    margin-top:10px;
+}
+
+.grade-table{
+    margin-top:25px;
+    background:rgba(255,255,255,0.12);
+    padding:20px;
+    border-radius:15px;
+}
+
+.grade-table h2{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:10px;
+    text-align:center;
+    border-bottom:1px solid rgba(255,255,255,0.2);
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+}
+
+@media(max-width:768px){
+
+.student-info,
+.subject-grid{
+    grid-template-columns:1fr;
+}
+
+.cgpa{
+    font-size:2rem;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎓 Student CGPA Calculator</h1>
+
+<div class="student-info">
+<input type="text" id="studentName" placeholder="Student Name">
+<input type="text" id="registerNo" placeholder="Register Number">
+</div>
+
+<div id="subjects">
+
+<div class="subject-card">
+<div class="subject-grid">
+
+<input type="text" placeholder="Subject Name">
+
+<input type="number" class="credit" placeholder="Credits">
+
+<select class="grade">
+<option value="">Select Grade</option>
+<option value="10">S</option>
+<option value="9">A</option>
+<option value="8">B</option>
+<option value="7">C</option>
+<option value="6">D</option>
+<option value="5">E</option>
+<option value="0">F</option>
+</select>
+
+</div>
+</div>
+
+</div>
+
+<div class="buttons">
+<button class="add-btn" onclick="addSubject()">+ Add Subject</button>
+<button class="calc-btn" onclick="calculateCGPA()">Calculate CGPA</button>
+<button class="reset-btn" onclick="resetForm()">Reset</button>
+</div>
+
+<div class="result" id="resultBox">
+
+<h2>Academic Result</h2>
+
+<p><strong>Name:</strong> <span id="showName"></span></p>
+
+<p><strong>Register No:</strong> <span id="showRegister"></span></p>
+
+<div class="cgpa" id="cgpaResult">CGPA : 0.00</div>
+
+<div class="percent" id="percentageResult">
+Percentage : 0%
+</div>
+
+</div>
+
+<div class="grade-table">
+
+<h2>Grade Reference</h2>
+
+<table>
+<tr>
+<th>Grade</th>
+<th>Grade Point</th>
+</tr>
+
+<tr><td>S</td><td>10</td></tr>
+<tr><td>A</td><td>9</td></tr>
+<tr><td>B</td><td>8</td></tr>
+<tr><td>C</td><td>7</td></tr>
+<tr><td>D</td><td>6</td></tr>
+<tr><td>E</td><td>5</td></tr>
+<tr><td>F</td><td>0</td></tr>
+
+</table>
+
+</div>
+
+<div class="footer">
+CGPA Calculator Project using HTML, CSS & JavaScript
+</div>
+
+</div>
+
+<script>
+
+function addSubject(){
+
+let card = document.createElement("div");
+
+card.className = "subject-card";
+
+card.innerHTML = `
+<div class="subject-grid">
+
+<input type="text" placeholder="Subject Name">
+
+<input type="number" class="credit" placeholder="Credits">
+
+<select class="grade">
+<option value="">Select Grade</option>
+<option value="10">S</option>
+<option value="9">A</option>
+<option value="8">B</option>
+<option value="7">C</option>
+<option value="6">D</option>
+<option value="5">E</option>
+<option value="0">F</option>
+</select>
+
+</div>
+`;
+
+document.getElementById("subjects").appendChild(card);
+}
+
+function calculateCGPA(){
+
+let credits = document.querySelectorAll(".credit");
+let grades = document.querySelectorAll(".grade");
+
+let totalCredits = 0;
+let totalPoints = 0;
+
+for(let i=0;i<credits.length;i++){
+
+let credit = parseFloat(credits[i].value) || 0;
+let grade = parseFloat(grades[i].value) || 0;
+
+totalCredits += credit;
+totalPoints += credit * grade;
+}
+
+if(totalCredits === 0){
+alert("Please enter subject details");
+return;
+}
+
+let cgpa = (totalPoints / totalCredits).toFixed(2);
+
+let percentage = ((cgpa - 0.75) * 10).toFixed(2);
+
+document.getElementById("showName").innerText =
+document.getElementById("studentName").value;
+
+document.getElementById("showRegister").innerText =
+document.getElementById("registerNo").value;
+
+document.getElementById("cgpaResult").innerText =
+"CGPA : " + cgpa;
+
+document.getElementById("percentageResult").innerText =
+"Percentage : " + percentage + "%";
+
+document.getElementById("resultBox").style.display = "block";
+}
+
+function resetForm(){
+location.reload();
+}
+
+</script>
+
+</body>
+</html>
